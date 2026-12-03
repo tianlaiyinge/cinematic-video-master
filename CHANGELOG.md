@@ -1,6 +1,87 @@
 # CHANGELOG — cinematic-video-master
 
-> 发布说明：本文件为 V2.2 发布副本，已按发布清洗规则处理：本地绝对路径与备份路径、个人媒体文件名与哈希、废纸篓标识已移除或泛化；版本历史与实验结论原文保留。Live Skill 未被修改。
+## V2.3 — 2026-12-03
+
+### 升级性质与范围
+
+- 本次为生活纪实模块初步实战验证与正式版升级，仅做版本状态与记录更新，不增加新功能，不修改现有核心创作逻辑，不重新生成视频，未生成图片、视频或音乐，未消耗生成额度，未调用外部 API，未触发安全警告。
+- 修改前已完整备份 V2.3-dev，备份路径：（local backup, not included in this release）（技能自动发现范围之外，142 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
+- 版本更新：技能版本 V2.3-dev → V2.3；生活纪实模块 Life Documentary Engine V1.0 标记为初步实战验证通过（EXP-LIFE-006，2026-12-03，用户主观评分 95/100），暂不冻结，不宣称全部能力已经稳定；人像模块 Ultra-Realistic Portrait Engine 保持 V1.4，暂不冻结，等待实战验证；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。
+- 新增文件：实验记录（未包含在本发布包中）（EXP-LIFE-006 实验记录：方案、逐字提示词、成片规格、八项抽帧验收、用户验收结论、经验沉淀）。
+- 修改文件：`references/life-documentary.md`（文件头状态、第 14 节、新增第 15 节初步实战验证记录）、`SKILL.md`（版本 V2.3、前言、生活纪实模块执行要点第 12 条、模块协作的生活纪实状态更新、版本记录）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.3 说明）。
+- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.4）、`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/prompt-template.md`、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的其他全部实验记录、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
+- 本次为纯文本升级，不得宣称已经提升实际视频生成质量。
+
+### V2.3 核心内容：EXP-LIFE-006 初步实战验证
+
+- 任务：初恋雨夜，夏日傍晚小雨，24 岁中国女生与男朋友共撑一把伞走在普通街道，女生偶尔转头看向男友、自然开心笑；男友第一人称手机随拍；街边店铺暖光、湿润路面倒映灯光。模式：恋人视角。技术路线：文生视频，一次生成，无自动重试。
+- 成片：media file (not included in this release)，10.00 秒，9:16，720×1280，24fps，7,523,098 字节，MD5 `[hash removed]`；交付文件 `EXP-LIFE-006-First-Love-Rain.mp4`（MD5 一致）。
+- 抽帧验收（0、2、4、6、8、9.5 秒）：初恋情绪、Clean Skin 肤质、转头对视微笑连贯性、第一人称手机摄影真实性、共伞物理合理性、雨滴与湿路面灯光、人物一致性与生活气息共七项通过；原生音频抽帧无法确认，待用户终验。
+- 用户验收结论：**正式确认画面验收通过，综合主观评分 95/100**；用户已独立核对视频规格、MD5 及六个关键抽帧；音频及连续动态尚未完成独立验收。
+- 经验沉淀：恋人视角模式路由正确，POV 强约束（男友不入镜、仅手偶尔入画边缘、伞边在画面上方）全部达成；Clean Skin 与长期偏好一致；中文招牌本次清晰可读，未出现此前实验的乱码问题（单次结果，不得推广为文字能力已改善）；6 秒露齿大笑时眼睛眯起，为自然笑容本身，非持续闭眼缺陷。
+
+### V2.3 未修改模块 SHA256 校验
+
+- 人像模块 `references/ultra-realistic-portrait.md`：`b54dc939db176b47317aa05b56e9f2230ce04814433a936f06b6d973f4814cb4`，与升级前一致，未修改。
+- 风景模块 `references/cinematic-landscape.md`：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，与升级前一致，未修改。
+- 运镜模块 `references/cinematic-camera-storyboard.md`：`7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`，与升级前一致，未修改。
+
+### V2.3 待验证事项
+
+- V1.0 初步实战验证通过，暂不冻结，不宣称全部能力已经稳定：六大创作模式中仅恋人视角完成一次正式实战，其余五种模式尚未实战验证；多人物场景的一致性与手部接触稳定性尚未验证；蒸汽、食物、水流等物理交互的重复稳定性尚未验证；4:3 画幅的重复支持情况尚未验证（EXP-LIFE-005 单次成功，不得描述为稳定能力）；原生音频的实际生成能力未验证，不得承诺，EXP-LIFE-006 的音频及连续动态尚未完成独立验收；时代一致性的重复通过率尚未验证；中文文字乱码的改善情况尚未验证。
+- EXP-LIFE-003、EXP-LIFE-004、EXP-LIFE-005 的用户 verdict 尚未给出，原生音频均待用户终验。
+- Natural Skin 已被用户明确否定，不符合其个人审美；此后所有人像与生活纪实创作默认 Clean Skin，禁止主动推荐或自动切换 Natural Skin；Luxury Beauty 尚未实测。
+- 自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限，不得宣称已经解决。
+
+## V2.3-dev — 2026-12-03
+
+### 开发性质与范围
+
+- 本次为新增第四个专业模块的纯文本开发，仅新增生活纪实模块及必要的注册与引用更新，未新增功能、脚本或依赖，未修改人像模块、风景模块、运镜模块核心文件，未修改原版 `muse-video-prompt-skill`，未修改已归档实验结果，未生成图片、视频或音乐，未消耗生成额度，未调用外部 API，未触发安全警告。
+- 修改前已完整备份 V2.2，备份路径：（local backup, not included in this release）（技能自动发现范围之外，141 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
+- 版本更新：技能版本 V2.2 → V2.3-dev；新增 Life Documentary Engine V1.0（生活纪实大师）；人像模块 Ultra-Realistic Portrait Engine 保持 V1.4，暂不冻结，等待实战验证；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。
+- 新增文件：`references/life-documentary.md`（Life Documentary Engine V1.0，14 节，25,124 字节）。
+- 修改文件：`SKILL.md`（版本 V2.3-dev、前言、description、生活纪实快捷口令、生活纪实模块、模块协作、Workflow 第 2、5、6 条、Output Contract、Operating Rules 第 9 条、兼容性提醒、版本记录）、`references/prompt-template.md`（新增生活纪实提示词 V1.0 一节）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.3-dev 说明）。
+- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.4）、`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
+- 本次为纯文本开发，不得宣称已经提升实际视频生成质量。
+
+### V2.3-dev 核心规则
+
+1. 六大创作模式（模块第 2 节）：恋人视角、人间烟火、家庭温情、时代记忆、日常 Vlog、人物故事；按用户主要创作目标六选一，短视频优先采用一个核心生活事件，避免堆叠复杂动作。
+2. Life Decision Engine（模块第 3 节，7 步）：主要人物、核心行为、环境背景、情感目标、事件因果关系、技术路线、摄影方式与画幅；日常默认参数自动补充（10 秒、9:16、所有人物 Clean Skin、自然真实光线、环境原声、无背景音乐），只问实质影响结果且无法合理推断的重要信息。
+3. 自然行为与物理交互（模块第 4 节）：继承人像大师 V1.4 Level 2 Natural Performance，不重复建设；重点关注人物步态、多人互动、手部接触、人与物体关系、食物、蒸汽、水流；表演与运镜独立决策。
+4. 环境真实性（模块第 5 节）：区分历史事实、合理推断和艺术化重建；未经核实，不声称精确还原真实历史；时代场景须做时代一致性检查。
+5. 纪实摄影（模块第 6 节）：继承运镜大师 V1.0，支持手机随拍、第一人称视角、家庭录像、观察式纪录片；固定机位、自然手持、跟拍、观察式摇摄按创作目标选择；允许合理的曝光变化、轻微手持晃动和非完美构图，但不主动制造严重画质缺陷。
+6. 年代影像（模块第 7 节）：区分模拟磁带录像、数字录像、电影胶片和现代手机摄影；1990 年代家庭录像可优先采用 4:3 及适度模拟录像质感；不得默认所有怀旧场景都使用泛黄、划痕、胶片颗粒或低画质。
+7. 环境原声（模块第 8 节）：默认不添加背景音乐，用户明确要求除外；模型音频能力未经验证时，必须说明，不得承诺一定生成。
+8. 专属肤质审美（模块第 9 节）：所有人物统一默认 Clean Skin；禁止主动推荐或自动切换 Natural Skin，除非用户明确要求；保留符合年龄的自然面部特征，不将中老年人物不合理地年轻化；真实人物参考图遵守身份保护规则。
+9. 提示词效率（模块第 10 节）：优先使用正向、自然、具体的导演语言；仅保留与当前场景直接相关的限制词，不将全部模块规则机械堆入每次生成提示词；普通创作任务输出简洁方案即可，不强制复杂报告。
+10. 实验经验沉淀（模块第 11 节）：恋人视角街头随拍、EXP-LIFE-003 早餐铺、EXP-LIFE-004 父女散步、EXP-LIFE-005 1998 年童年记忆，区分实际核验、主观评价和未验证事项；记录 Natural Skin 不符合用户审美的结果、重复文件交付问题、中文文字生成局限、年龄偏差、物理交互风险及 4:3 画幅成功案例；不将单次成功描述为稳定能力。
+11. 质量验收与安全（模块第 12 节）：继承生成授权、成本控制及失败停止机制；未经用户确认不得生成视频；不得自动重试；同一问题连续两次失败后重新评估路线；保留原始素材；实验视频采用唯一编号及场景名称命名，交付前核实实际文件内容；区分抽帧验收、连续动态验收和音频验收。
+12. 模块调用关系（模块第 13 节）：生活纪实为主模块时，人像模块（表演与肤质）、运镜模块（纪实摄影与运镜）、风景模块（环境表现）为辅助；验收体系不混用，生活纪实按模块第 12 节执行，不使用 100 分体系。
+
+### V2.3-dev 未修改模块 SHA256 校验
+
+- 人像模块 `references/ultra-realistic-portrait.md`：`b54dc939db176b47317aa05b56e9f2230ce04814433a936f06b6d973f4814cb4`，与开发前一致，未修改。
+- 风景模块 `references/cinematic-landscape.md`：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，与开发前一致，未修改。
+- 运镜模块 `references/cinematic-camera-storyboard.md`：`7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`，与开发前一致，未修改。
+
+### V2.3-dev 纯文本调用测试结果（仅验证模式选择逻辑，不代表实际视频质量已验证）
+
+- A. 恋人视角：男友第一人称手机记录女友在街头回头笑 → 恋人视角模式。第一人称手机 POV、手持跟拍；表演继承人像大师 V1.4 Level 2 Natural Performance；所有人物 Clean Skin；生活真实感优先，无参考图时一致性仅限单条内。
+- B. 人间烟火：清晨菜市场，摊主称菜、顾客挑菜、讨价还价 → 人间烟火模式。单一核心生活事件（买菜）；手机随拍、近距离手持；环境细节（摊位、蔬菜、秤、现金交易）按地域与年代补充；食物与手部接触重点验收。
+- C. 家庭温情：祖孙二人在厨房包饺子，奶奶手把手教孙女捏褶子 → 家庭温情模式。多人互动、手部接触（捏褶子）重点验收；保留祖孙各自的年龄特征，奶奶不年轻化；所有人物 Clean Skin；环境原声（擀面声、交谈声），无背景音乐。
+- D. 时代记忆：1980 年代弄堂里孩子们跳皮筋，晾晒衣物、搪瓷脸盆、自行车 → 时代记忆模式。年代影像：1980 年代家庭录像可优先 4:3 及适度模拟录像质感；时代一致性检查（无智能手机、现代汽车、共享单车、LED 屏）；历史事实与合理推断、艺术化重建须区分，未经核实不声称精确还原。
+- E. 日常 Vlog：周末公园散步，妈妈随手记录孩子追蝴蝶 → 日常 Vlog 模式。手机随拍、轻微手持晃动、随意构图、自然曝光；核心事件单一（追蝴蝶）；无背景音乐；不堆叠复杂动作。
+- F. 人物故事：快递员清晨在站点分拣包裹，汗水、传送带、扫码枪 → 人物故事模式。职业行为纪实叙事；核心事件单一（分拣）；观察式纪录片、跟拍；职业动作真实性与事件因果须清晰；环境原声（传送带、扫码声、交谈声）。
+- 结论：六个场景均能根据创作意图选择适当的模式，继承关系正确（表演继承人像 V1.4、摄影继承运镜 V1.0），未机械堆叠全部模块规则。以上为纯文本验证，不得描述为实际视频质量已经得到验证。
+
+### V2.3-dev 待验证事项
+
+- V1.0 暂不冻结，等待实战验证：六大创作模式在本模块下的实际生成效果尚未验证；多人物场景的一致性与手部接触稳定性尚未验证；蒸汽、食物、水流等物理交互的重复稳定性尚未验证；4:3 画幅的重复支持情况尚未验证（EXP-LIFE-005 单次成功，不得描述为稳定能力）；原生音频的实际生成能力未验证，不得承诺；时代一致性的重复通过率尚未验证；中文文字乱码的改善情况尚未验证。
+- 四项前置实验（恋人视角街头随拍、EXP-LIFE-003、EXP-LIFE-004、EXP-LIFE-005）均在模块开发前以人像大师 V1.4 执行，是经验来源，不是本模块自身的正式验证；三项实验（EXP-LIFE-003、EXP-LIFE-004、EXP-LIFE-005）的用户 verdict 尚未给出，原生音频均待用户终验。
+- Natural Skin 已被用户明确否定，不符合其个人审美；此后所有人像与生活纪实创作默认 Clean Skin，禁止主动推荐或自动切换 Natural Skin；Luxury Beauty 尚未实测。
+- 自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限，不得宣称已经解决。
 
 ## V2.2 — 2026-12-03
 
@@ -88,7 +169,7 @@
 - 用户确认本次成片画面质量与人物审美验收通过、Level 1 表演控制未通过，接受当前结果，不重新生成；正式将 Ultra-Realistic Portrait Engine V1.3 Efficiency Edition 标记为阶段性冻结、可投入日常创作。
 - 本次操作仅更新版本状态及必要的使用记录：人像模块新增第 19 节阶段性冻结记录、文件头冻结状态说明、第 18 节授权条目同步更新；主 SKILL.md 模块协作条目同步更新；本文件新增本节；INSTALL-NOTES.md 新增 V1.3 冻结说明。未修改核心创作规则，未新增功能，未修改已归档实验记录，未生成图片或视频，未消耗额度，未安装脚本或依赖。
 - 实际创作经验（日常创作记录，非正式实验案例）：人物一致性、皮肤质感、自然光影及固定机位表现良好；自然眨眼仍可能出现持续闭眼现象（本次成片两次持续闭眼约 1–1.5 秒），列为当前模型待解决的控制局限，不得宣称已经解决。
-- 参考图、成片与验收记录保留：参考图与成片（media files, not included in this release）。
+- 参考图、成片与验收记录保留：参考图 media file (not included in this release)（1152×2048），成片 media file (not included in this release)（704×1248，24fps，10.00s，MD5 `[hash removed]`）。
 - Cinematic Video Master V2.1 继续只保留人像、风景、运镜三个核心模块。今后以实际创作为主，只有出现明确且具有改进价值的问题时，才考虑解除冻结并进行针对性升级。
 
 ## V2.0 — 2026-12-03
@@ -98,7 +179,7 @@
 - 本次为结构精简与重构，仅删除一个专业模块文件并清理主技能调用入口与相关文档的注册信息与引用，未重写、压缩或修改三个核心模块文件，未新增任何功能，未创建新 Skill，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片、视频或音乐，未消耗生成额度，未触发安全警告。
 - 修改前已完整备份 V1.6-dev，备份路径：（local backup, not included in this release）（技能自动发现范围之外，132 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并恢复 `references/wedding-director.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
 - 版本更新：技能版本 V1.6-dev → V2.0；人像模块 Ultra-Realistic Portrait Engine 保持 V1.2，仍为阶段性冻结、可投入实际创作状态；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。
-- 删除文件：`references/wedding-director.md`（Wedding Director Engine V1.0，18 节，SHA256 `c002193747680ba6885fb8923cbd7d27cc89c7504cf4da04c262f868fa73aba9`；已移入可恢复废纸篓，同时完整保留于 V1.6-dev 备份中）。
+- 删除文件：`references/wedding-director.md`（Wedding Director Engine V1.0，18 节，SHA256 `c002193747680ba6885fb8923cbd7d27cc89c7504cf4da04c262f868fa73aba9`；已移入可恢复废纸篓，trash_id [removed]，同时完整保留于 V1.6-dev 备份中）。
 - 经检查不存在的文件：`references/music-video-director.md` 与 `references/quality-control.md` 在技能目录中不存在，无文件可删；全目录亦无对二者的引用。
 - 修改文件：`SKILL.md`（版本 V2.0、前言、description、删除婚礼导演模块快捷口令小节、删除 Wedding Director Engine V1.0 专业模块、模块协作改写为三模块、Workflow 第 1、2、4、5、6 条删除婚礼任务要求、Output Contract 删除婚礼任务额外交付项、Operating Rules 第 9 条删除婚礼相关约束、版本记录新增 V2.0 条目）、`references/prompt-template.md`（删除“婚礼摄影与分镜约束”一节）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.0 说明）。
 - 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.2，阶段性冻结）、`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录（含 `cases/wedding-exp001/`，作为历史档案原样保留，未删除、未修改）、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
@@ -363,7 +444,7 @@
 - 状态：Cinematic Landscape Engine V1.1 标记为**阶段性可用**，**暂时冻结版本**。
 - 人工验收：V1.3-dev 升级已于 2026-12-02 经用户人工验收通过；主技能保留 V1.3-dev。
 - 冻结范围：不再新增功能、不修改核心创作规则；后续仅按用户明确授权使用现有 V1.3-dev / V1.1 规则进行创作，不擅自升级或改动模块。解冻须由用户明确授权。
-- 验收依据：Landscape EXP-001 与 EXP-002 两个正式实验均已归档，见 实验记录（未包含在本发布包中） 与 实验记录（未包含在本发布包中）。
+- 验收依据：Landscape EXP-001 与 EXP-002 两个正式实验均已归档，见 `cases/2026-12-02-landscape-exp001-sayram-lake-level2.md` 与 `cases/2026-12-02-landscape-exp002-camera-control-level2.md`。
 - 明确保留结论：**精确运镜控制尚未通过实战验收**。EXP-001 主观评价 83 / 100，EXP-002 已确认得分 63 / 75（运镜与时序待验收，不计入），两次实验均未充分实现预期的固定航向向前推进及构图保持要求。后续通过不同场景和原生画幅参考图继续积累实验经验，经验须归档后才可作为升级依据，不得在实验前写入未经验证的性能结论。
 - 保留内容：全部实验记录、版本备份和中文快捷口令均保留。中文快捷口令继续使用“启动风景大师”，调用风景模块 V1.1；“启动人像大师”继续使用，调用人像模块 V1.1。
 - 人像模块：Ultra-Realistic Portrait Engine V1.1 同样为暂时冻结状态，未经用户明确授权，不再修改人像大师与风景大师的核心规则。
@@ -376,7 +457,7 @@
 - 本次升级为纯文本升级，仅修改本技能目录下的纯文本文件，未修改已冻结的人像模块 `references/ultra-realistic-portrait.md`，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
 - 修改前已备份相关文件，备份路径：（local backup, not included in this release）（技能自动发现范围之外，内含 V1.2-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/cinematic-landscape.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`，以及 EXP-001 与 EXP-002 的案例文件原样），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
 - 版本更新：技能版本 V1.2-dev → V1.3-dev；人像模块 Ultra-Realistic Portrait Engine 保持 V1.1，仍为初步实战验收通过、暂时冻结状态；风景模块 Cinematic Landscape Engine V1.0 → V1.1。
-- 升级依据：Landscape EXP-001 与 EXP-002 的实验结果，两次实验的原始记录保留在 实验记录（未包含在本发布包中） 与 实验记录（未包含在本发布包中），本次升级未修改上述两份案例文件。
+- 升级依据：Landscape EXP-001 与 EXP-002 的实验结果，两次实验的原始记录保留在 `cases/2026-12-02-landscape-exp001-sayram-lake-level2.md` 与 `cases/2026-12-02-landscape-exp002-camera-control-level2.md`，本次升级未修改上述两份案例文件。
 - 中文快捷口令继续使用“启动风景大师”，未改动。
 
 ### 1. 运镜风险控制机制（新增，风景模块第 9 节）
@@ -418,7 +499,7 @@
 
 - 更新技能版本为 V1.3-dev，风景模块版本同步为 V1.1；`INSTALL-NOTES.md` 标题同步更新为 V1.3-dev。
 - 更新文件：`SKILL.md`（版本、风景模块调用规则与执行要点、模块协作、Workflow、Output Contract、Operating Rules、兼容性提醒、版本记录）、`references/cinematic-landscape.md`（V1.1，新增第 9-14 节，更新第 2、3、4、5、7、8 节）、`references/prompt-template.md`（风景摄影约束更新为 V1.3-dev）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V1.3-dev 说明）。
-- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.1，冻结），实验记录（未包含在本发布包中），实验记录（未包含在本发布包中），原版 `muse-video-prompt-skill`。
+- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.1，冻结），`cases/2026-12-02-landscape-exp001-sayram-lake-level2.md`，`cases/2026-12-02-landscape-exp002-camera-control-level2.md`，原版 `muse-video-prompt-skill`。
 - 本节即为本次升级的完整修改记录，含修改内容、修改原因和待验证假设。
 
 ### V1.3-dev 冲突检查报告
@@ -490,7 +571,7 @@
 
 - 状态：超写实人像模块 Ultra-Realistic Portrait Engine V1.1 标记为**初步实战验收通过**，**暂时冻结功能开发**。
 - 冻结范围：不再新增功能、不修改核心创作规则；后续仅按用户明确授权使用现有 V1.1-dev 规则进行创作，不擅自升级或改动模块。解冻须由用户明确授权。
-- 验收依据：实验001与实验002两个正式对照实验均已归档，见 实验记录（未包含在本发布包中） 与 实验记录（未包含在本发布包中）。
+- 验收依据：实验001与实验002两个正式对照实验均已归档，见 `cases/2026-12-02-image-to-video-reference-photo.md` 与 `cases/2026-12-02-image-to-video-exp002-level1.md`。
 - 实验002独立审查已追加至实验002案例文件：ChatGPT 独立抽帧审查，统一权重下实验001 85/100、实验002 91/100，实验002分项 28、23、13、13、9、5；Muse 评价为 84/100，分项 27、21、11、11、9、5。两项评价均为基于抽帧的主观评价，不是客观画质测量。
 - 文件版本区分：Muse 工作区原始文件实测为 704×1248、24fps、10.00 秒、3,113,668 字节；ChatGPT 收到的副本实测为 512×906、30fps、10 秒、约 5.01MB。两个版本分别记录，不混淆。
 - 保留结论：尚不能证明 Level 1 普遍优于 Level 2；音频及完整动态连贯性尚未完成独立验收。
@@ -546,7 +627,7 @@
 ### 建立独立技能
 
 - 技能名称：cinematic-video-master，中文名称：电影级视频创作大师，版本：V1.0-dev。
-- 安装路径：本地 Skill 目录（未包含在本发布包中）
+- 安装路径：(local path, not included in this release)
 - 以已经安装并审查过的纯文本技能 `muse-video-prompt-skill` 为底本，复制其纯文本文件建立独立目录。
 - 复制的文件：`SKILL.md`、`LICENSE`、`INSTALL-NOTES.md`、`references/consistency.md`、`references/model-notes.md`、`references/prompt-template.md`、`references/stitch-workflow.md`。复制时未安装任何第三方脚本，未安装额外依赖，未调用外部 API，未生成视频。
 - 修改新技能 `SKILL.md` 中的 `name`、`description` 和技能定位，由 Muse Video Studio 工作流改为电影级视频创作大师，并新增专业模块体系。
@@ -573,9 +654,9 @@
 
 - 新增 `cases/` 目录，整理 2026-12-02 的实验经验为案例记录。
 - 新增案例文件：
-  - 实验记录（未包含在本发布包中）（文生视频：雨后清晨窗边特写）
-  - 实验记录（未包含在本发布包中）（图生视频：参考图人像）
-  - 实验记录（未包含在本发布包中）（案例说明，区分实际观察、主观评价和待验证假设）
+  - `cases/2026-12-02-text-to-video-morning-window.md`（文生视频：雨后清晨窗边特写）
+  - `cases/2026-12-02-image-to-video-reference-photo.md`（图生视频：参考图人像）
+  - `cases/README.md`（案例说明，区分实际观察、主观评价和待验证假设）
 - 案例中只记录本次对话中经 ffprobe 实测和抽帧检查确认的数据；未实测的项标注为未验证，不编造数据。
 
 ### 保留与说明

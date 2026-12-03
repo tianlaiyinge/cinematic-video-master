@@ -1,6 +1,6 @@
 # Cinematic Video Master — 电影级视频创作大师
 
-> **Version / 版本：V2.2** · Pure-text skill for Muse built-in video generation (Muse Video) · 纯文本技能，无脚本、无额外依赖
+> **Version / 版本：V2.3** · Pure-text skill for Muse built-in video generation (Muse Video) · 纯文本技能，无脚本、无额外依赖
 >
 > English below each Chinese section. 每节中文之后附英文。
 
@@ -12,13 +12,13 @@
 
 电影级视频创作大师是一个面向 Muse 内置视频生成的纯文本技能，覆盖从提示词到成片的完整闭环：写提示词、生成、长片分段拼接、抽帧验证。
 
-The skill is built on a six-part prompt template and adds three professional modules with stricter creative rules. It makes no face-lock promise and no precise-camera guarantee — what it does offer is a disciplined workflow, honest acceptance criteria, and a clear record of what has actually been validated.
+The skill is built on a six-part prompt template and adds four professional modules with stricter creative rules. It makes no face-lock promise and no precise-camera guarantee — what it does offer is a disciplined workflow, honest acceptance criteria, and a clear record of what has actually been validated.
 
-本技能以六段式提示词模板为底本，新增三个专业模块与更严格的创作规范。不承诺锁脸，不保证精确运镜；提供的是严谨的工作流、诚实的验收标准，以及实际验证状态的明确记录。
+本技能以六段式提示词模板为底本，新增四个专业模块与更严格的创作规范。不承诺锁脸，不保证精确运镜；提供的是严谨的工作流、诚实的验收标准，以及实际验证状态的明确记录。
 
 ---
 
-## 三大核心功能 / Three Core Modules
+## 四大核心功能 / Four Core Modules
 
 ### 1. Ultra-Realistic Portrait Engine V1.4 — 极致超写实人像创作引擎
 
@@ -43,11 +43,21 @@ The skill is built on a six-part prompt template and adds three professional mod
 - 长视频分镜引擎：支持 30 / 60 / 90 / 180 秒及自定义时长规划；每个镜头输出 15 项字段。
 - Continuity Bible 跨镜头一致性系统、音乐与剪辑协作（BPM 与节拍点仅在实测时报告）。
 
+### 4. Life Documentary Engine V1.0 — 生活纪实大师
+
+- **六大创作模式**：恋人视角、人间烟火、家庭温情、时代记忆、日常 Vlog、人物故事；短视频优先采用一个核心生活事件。
+- **Life Decision Engine**：先识别主要人物、核心行为、环境背景、情感目标与事件因果关系，再选择技术路线、摄影方式与画幅。
+- **自然行为与物理交互**：继承人像大师自然表演能力；重点关注步态、多人互动、手部接触、食物、蒸汽、水流。
+- **环境真实性**：区分历史事实、合理推断与艺术化重建；未经核实，不声称精确还原真实历史。
+- **纪实摄影与年代影像**：手机随拍、第一人称视角、家庭录像、观察式纪录片；区分模拟磁带录像、数字录像、电影胶片与现代手机摄影，1990 年代家庭录像优先 4:3 及适度模拟录像质感。
+- **专属肤质审美**：所有人物统一默认 Clean Skin，禁止主动推荐或自动切换 Natural Skin。
+- **环境原声**：默认不添加背景音乐；音频能力未验证时必须说明，不得承诺一定生成。
+
 ### Module collaboration / 模块协作
 
-When portrait, landscape and camera work appear together, the main module is chosen by the user's primary creative goal; the others assist. Each module is accepted with its own scoring system — scores are never mixed.
+When portrait, landscape, camera and life documentary work appear together, the main module is chosen by the user's primary creative goal; the others assist. Each module is accepted with its own system — scores are never mixed.
 
-人像、风景、运镜同时出现时，按用户主要创作目标选择主模块，其余为辅助；三个模块的验收体系不同，不得混用分数。
+人像、风景、运镜、生活纪实同时出现时，按用户主要创作目标选择主模块，其余为辅助；四个模块的验收体系不同，不得混用分数。
 
 ---
 
@@ -65,6 +75,7 @@ cinematic-video-master/
     ├── ultra-realistic-portrait.md      # 人像模块 V1.4 Natural Performance Edition
     ├── cinematic-landscape.md           # 风景模块 V1.1
     ├── cinematic-camera-storyboard.md   # 运镜模块 V1.0
+    ├── life-documentary.md              # 生活纪实模块 V1.0
     ├── prompt-template.md               # 六段式提示词模板与各模块约束
     ├── consistency.md                   # 人物一致性说明
     ├── model-notes.md                   # 模型能力边界说明
@@ -107,6 +118,7 @@ You do not need to remember English module names or version numbers. Just say:
 | 启动人像大师，高级精致肤质 | 人像模块 · Luxury Beauty |
 | 启动风景大师 | Cinematic Landscape Engine V1.1 |
 | 启动运镜大师 | Cinematic Camera & Storyboard Engine V1.0 |
+| 启动生活纪实大师 | Life Documentary Engine V1.0 |
 
 ---
 
@@ -132,6 +144,13 @@ The skill also triggers on plain natural language — the same as the quick comm
 - 帮我制作电影分镜
 - 帮我规划一段 30 秒电影视频
 - 帮我设计多个镜头的衔接方案
+
+**生活纪实 / Life Documentary**
+
+- 帮我制作一段生活纪实视频
+- 帮我记录一段真实生活瞬间 / 帮我拍一段人间烟火
+- 帮我制作一段家庭温情视频 / 帮我还原一段童年记忆
+- 帮我做一段日常 Vlog / 帮我讲一个普通人的生活故事
 
 **典型工作流 / Typical workflow**
 
@@ -176,13 +195,14 @@ Honest status as of 2026-12-03. Single-sample results are never presented as gen
 | Ultra-Realistic Portrait Engine | V1.4 Natural Performance Edition | **暂不冻结，等待实战验证**。Level 2 为普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式；Clean Skin 已完成初步实战验证（参考图 + 10 秒视频 + 5 秒视频）；Natural Skin 与 Luxury Beauty **尚未实测**；首次 V1.4 日常创作（雨后清晨窗边，Level 2）笑容递进达成，结尾约 1.5 秒闭眼笑；自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限。 |
 | Cinematic Landscape Engine | V1.1 | **阶段性可用、暂时冻结**。已完成两次正式实验（EXP-001、EXP-002），两次均未充分实现预期的固定航向向前推进及构图保持要求；**精确运镜控制尚未通过实战验收**。 |
 | Cinematic Camera & Storyboard Engine | V1.0 | **尚未经过正式实战验证**。全部规则属于创作策略与初步工程建议，不得表述为已验证的模型性能结论。 |
+| Life Documentary Engine | V1.0 | **初步实战验证通过，暂不冻结，不宣称全部能力已经稳定**。首次正式实战 EXP-LIFE-006（初恋雨夜，恋人视角模式）画面验收通过，用户主观评分 95/100；音频及连续动态尚未完成独立验收；其余五种模式尚未实战验证；原生音频能力未验证，不得承诺。 |
 
 ---
 
 ## 原始项目来源及作者致谢 / Origin & Credits
 
 - **底本 / Base project**：[masonmosen/muse-video-prompt-skill](https://github.com/masonmosen/muse-video-prompt-skill) — 作者 / author **Mason Mosen**，MIT 协议。
-- 本技能以该项目为底本独立开发：保留其六段式提示词模板、镜头语言、多段规划与质量检查流程，删除默认台湾腔对白设置与已过时的地区限制说明，并新增上述三个专业模块。
+- 本技能以该项目为底本独立开发：保留其六段式提示词模板、镜头语言、多段规划与质量检查流程，删除默认台湾腔对白设置与已过时的地区限制说明，并新增上述四个专业模块。
 - 衷心感谢 Mason Mosen 的开源工作。没有他的底本，就没有这个技能。
 - The original project is kept intact separately and is not modified by this skill. This skill is an independent derivative built on top of it.
 
@@ -197,7 +217,7 @@ Honest status as of 2026-12-03. Single-sample results are never presented as gen
 
 ## 发布包说明 / Release Notes
 
-- 本发布包为 V2.2 的整理副本，原始使用中的 Skill 未被修改，核心创作规则未被改动。
+- 本发布包为 V2.3 的整理副本，原始使用中的 Skill 未被修改，核心创作规则未被改动。
 - 已清理：本地绝对路径、个人媒体文件名与哈希、废纸篓 ID、与个人使用相关的记录；实验记录（`cases/`）、本地备份、历史视频与参考图片均未包含。
 - 模块文件中的 `cases/` 目录引用为实验归档约定；具体历史案例文件未包含在本发布包中。
-- This release package is a cleaned copy of V2.2. The live skill was not modified and no core creative rules were changed.
+- This release package is a cleaned copy of V2.3. The live skill was not modified and no core creative rules were changed.

@@ -100,6 +100,17 @@
 - 表演等级：Level 1 Strict Control（静态感肖像、精准身份控制、低动态场景）、Level 2 Natural Performance（普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式）、Level 3 Cinematic Performance（电影叙事、音乐 MV、情绪变化、复杂人物表演）；三级模式代表表演复杂度与生成风险，不代表画质或真实度等级。
 - 避免重复、矛盾、过度细化的限制词；保留必要的身份一致性、人体结构、肤质和视觉质量约束；不通过强烈、含义模糊的情绪词诱发与场景不符的哭泣、痛苦或夸张表情。
 
+## 生活纪实提示词（V1.0，见 `references/life-documentary.md` 第 2-10 节）
+
+- 先按模块第 3 节 Life Decision Engine 决策：核心生活事件（一个）、主要人物、环境背景、情感目标、事件因果关系、技术路线、摄影方式与画幅；再写提示词。
+- 模式：恋人视角、人间烟火、家庭温情、时代记忆、日常 Vlog、人物故事六选一；模式须写进方案，不堆叠多模式。
+- 优先使用正向、自然、具体的导演语言。推荐生活纪实导演语言：`Natural, relaxed and emotionally believable performance, subtle organic facial expressions, expressive eyes, spontaneous micro-expressions, anatomically natural facial movement, authentic human presence, authentic everyday smartphone footage.`（手机随拍场景）或 `authentic everyday home video footage.`（家庭录像场景）。
+- 肤质：所有人物统一默认 Clean Skin，皮肤描述使用用户定稿的 Clean Skin 句子；禁止主动推荐或自动切换 Natural Skin，除非用户明确要求。
+- 仅保留与当前场景直接相关的限制词：时代场景加时代一致性限制（智能手机、现代汽车、共享单车、LED 屏、现代服装、现代建筑）；手部特写场景加手部结构限制（多指、穿模、粘连）；其余场景不堆叠全部模块规则。
+- 年代影像：1990 年代家庭录像优先 4:3 及适度模拟录像质感——`subtle analog videotape noise, slightly softened detail and natural camcorder color response`；不是电影胶片效果，不得使用电影颗粒、划痕、暗角等胶片语言；不得默认所有怀旧场景都泛黄、划痕、胶片颗粒或低画质。
+- 环境原声：生活纪实默认不添加背景音乐，用户明确要求除外；音频能力未经验证时必须说明，不得承诺一定生成。
+- 质量验收：区分抽帧验收、连续动态验收和音频验收；动态与音频项目须标注待验收，交用户终验。
+
 ## 多段长片用语（V1.1-dev）
 
 - 多段提示词中用“尽可能保持人物场景连贯”，不用“保证人物场景连贯”。不承诺跨段不换脸、不承诺场景不断裂。
