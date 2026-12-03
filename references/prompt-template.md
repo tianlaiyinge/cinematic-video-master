@@ -92,6 +92,14 @@
 - 真实人物参考图的雀斑、痣、疤痕、胎记、肤色等身份特征，未经用户明确授权不得改变或移除。
 - 参考图肤质前置验收不通过的，不得直接进入视频生成，须先向用户申请修正；修正版另存新文件，不覆盖原参考图。真实人物原有特征不符合 Clean Skin 审美不构成不通过，新增异常瑕疵仍按模块第 14 节处理。
 
+## 人像表演提示词（V1.4，见 `references/ultra-realistic-portrait.md` 第 8.1、8.2 节）
+
+- 优先使用正向、整体性的电影导演语言引导表演状态，不逐项控制面部肌肉。
+- 推荐表演语言：`Natural, relaxed and emotionally believable performance, subtle organic facial expressions, expressive eyes, spontaneous micro-expressions, anatomically natural facial movement, authentic human presence, effortless cinematic realism.`
+- 不再将 `No teeth showing`、`No mouth opening`、`No smile change`、`No head turn`、`No facial expression change` 作为普通人像的默认限制词；仅在用户明确要求或具体镜头确实需要时使用。
+- 表演等级：Level 1 Strict Control（静态感肖像、精准身份控制、低动态场景）、Level 2 Natural Performance（普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式）、Level 3 Cinematic Performance（电影叙事、音乐 MV、情绪变化、复杂人物表演）；三级模式代表表演复杂度与生成风险，不代表画质或真实度等级。
+- 避免重复、矛盾、过度细化的限制词；保留必要的身份一致性、人体结构、肤质和视觉质量约束；不通过强烈、含义模糊的情绪词诱发与场景不符的哭泣、痛苦或夸张表情。
+
 ## 多段长片用语（V1.1-dev）
 
 - 多段提示词中用“尽可能保持人物场景连贯”，不用“保证人物场景连贯”。不承诺跨段不换脸、不承诺场景不断裂。

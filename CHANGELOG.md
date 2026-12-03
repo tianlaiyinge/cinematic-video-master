@@ -1,16 +1,55 @@
-> 发布包说明（Public release note）：本 CHANGELOG 由内部版本记录整理而来，已移除本地备份绝对路径、废纸篓 ID、个人媒体文件名与哈希，以及与个人使用相关的记录；实验记录（`cases/`）未包含在本发布包中。版本历史与验证状态原文保留。
-
 # CHANGELOG — cinematic-video-master
+
+> 发布说明：本文件为 V2.2 发布副本，已按发布清洗规则处理：本地绝对路径与备份路径、个人媒体文件名与哈希、废纸篓标识已移除或泛化；版本历史与实验结论原文保留。Live Skill 未被修改。
+
+## V2.2 — 2026-12-03
+
+### 升级性质与范围
+
+- 本次为人像引擎专项升级，仅修改本次升级涉及的纯文本内容，未新增模块、功能、脚本或依赖，未修改风景模块、运镜模块核心文件，未修改原版 `muse-video-prompt-skill`，未修改已归档实验结果，未生成图片、视频或音乐，未消耗生成额度，未调用外部 API，未触发安全警告。
+- 修改前已完整备份 V2.1，备份路径：（local backup, not included in this release）（技能自动发现范围之外，131 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
+- 版本更新：技能版本 V2.1 → V2.2；人像模块 Ultra-Realistic Portrait Engine V1.3 Efficiency Edition → V1.4 Natural Performance Edition（用户明确授权解除 V1.3 阶段性冻结后实施，见模块第 20 节）；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。
+- 修改文件：`references/ultra-realistic-portrait.md`（文件头版本、第 8 节表演机制重构、新增第 8.2 节表演提示词设计、新增第 20 节升级记录）、`SKILL.md`（版本 V2.2、前言、人像快捷口令默认等级、人像模块执行要点第 5 条、模块协作、Operating Rules 第 12 条、版本记录）、`references/prompt-template.md`（新增人像表演提示词 V1.4 一节）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.2 说明）。
+- 未修改文件：`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
+- 本次为纯文本升级，不得宣称已经提升实际视频生成质量。
+
+### V2.2 核心规则变化
+
+1. 表演机制重构（模块第 8 节）：原“最小动作原则”不再作为普通人像的默认规则。Level 1 — Strict Control：静态感肖像、精准身份控制、低动态场景，允许自然眨眼、呼吸及必要的生理性微动作；Level 2 — Natural Performance：普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式，允许自然微笑、适度露齿、灵动眼神、自然眨眼、连贯微表情、轻微头部姿态变化、自然嘴部运动及身体律动，不强制执行所有动作；Level 3 — Cinematic Performance：电影叙事、音乐 MV、情绪变化、复杂人物表演。三级模式代表表演复杂度与生成风险，不代表画质或真实度等级；用户明确要求的动作优先，不得以降低风险为由擅自取消；人物表演与摄影机运动独立决策，固定机位不再是所有人像任务的默认要求。
+2. 表演提示词设计（模块第 8.2 节，新增）：优先使用正向、整体性的电影导演语言；推荐表演语言见模块第 8.2 节；不再将 `No teeth showing`、`No mouth opening`、`No smile change`、`No head turn`、`No facial expression change` 作为普通人像的默认限制词，仅在用户明确要求或具体镜头确实需要时使用；避免重复、矛盾、过度细化的限制词；不通过强烈、含义模糊的情绪词诱发与场景不符的哭泣、痛苦或夸张表情。
+3. 保留的核心优势：Clean Skin 肤质体系、真实人物身份特征保护、极致超写实摄影标准、电影级光影与构图、人物一致性管理、文生与图生技术路线决策、用户生成授权、原始素材保护、禁止自动重试、成本控制与效率优先原则，均未修改。
+4. 日常工作流程：自主补充专业细节；只问实质影响结果且无法合理推断的信息；优先输出简洁方案与可执行提示词，不默认输出冗长实验报告；生成后以实际视觉效果为核心简洁评价；同一问题连续两次优化未解决时停止重复生成、重新评估创作策略（SKILL.md Operating Rules 第 12 条已同步扩展至日常优化）。
+5. 旧规则冲突检查：原第 8 节默认闭唇微笑、禁止露齿/张嘴/转头作为默认要求的内容已重构，仅 Level 1 保留严格控制；`references/prompt-template.md` 经检查无与新版表演机制冲突的限制词条目，仅新增 V1.4 表演提示词一节。
+
+### V2.2 未修改模块 SHA256 校验
+
+- 风景模块 `references/cinematic-landscape.md`：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，与升级前一致，未修改。
+- 运镜模块 `references/cinematic-camera-storyboard.md`：`7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`，与升级前一致，未修改。
+- 人像模块 `references/ultra-realistic-portrait.md`：升级前 `24c9ac4310e56fb6d19c04b2e9fd5339bfcae61e7f125ceab9284f9ca939b207`，本次按授权修改，升级后 `b54dc939db176b47317aa05b56e9f2230ce04814433a936f06b6d973f4814cb4`。
+
+### V2.2 纯文本测试结果（仅验证模式选择逻辑，不代表实际视频质量已验证）
+
+- A. 安静凝视镜头的人像特写 → Level 1 Strict Control。静态感肖像、精准身份控制场景；固定机位，自然眨眼与呼吸，表情姿态保持不变。
+- B. 海边自然微笑的青春女生 → Level 2 Natural Performance。青春爱情、生活化人像的优先模式；自然微笑、适度露齿、灵动眼神、轻微头部姿态变化，按场景自主选择合理表演，不强制执行全部动作。
+- C. 婚礼上幸福微笑、自然流露情绪的新郎 → Level 2 Natural Performance。婚礼人物特写的优先模式；自然微笑、连贯微表情、自然嘴部运动与身体律动，情绪自然流露。说明：婚礼导演模块在 V2.0 已移除，本场景由人像模块 Level 2 执行，不涉及婚礼模块。
+- 结论：三个场景均能根据创作意图选择适当的表演模式，未机械套用限制词。以上为纯文本验证，不得描述为实际视频质量已经得到验证。
+
+### V2.2 待验证事项
+
+- V1.4 暂不冻结，等待实战验证：自然表演模式在实际生成中的人物一致性、肤质稳定性与情绪自然度尚未验证，不得宣称已经提升实际视频生成质量。
+- Natural Skin 及 Luxury Beauty 尚未实测；三模式对照实验（模块第 15 节）尚未执行。
+- 自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限，不得宣称已经解决。
+- 5 秒视频生成单次成功，但时长仍不可保证；5 秒短镜头可作为优先尝试的制作策略，不得宣称一定比 10 秒稳定。
 
 ## V2.1 — 2026-12-03
 
 ### 优化性质与范围
 
 - 本次为人像模块效率优化，仅修改七项优化指定的纯文本内容，未新增模块、功能、脚本或依赖，未修改风景模块、运镜模块核心文件，未修改原版 `muse-video-prompt-skill`，未修改已归档实验结果，未生成图片、视频或音乐，未消耗生成额度，未调用外部 API，未触发安全警告。
-- 修改前已完整备份 V2.0，备份路径：`(local backup, not included in this release)`（技能自动发现范围之外，131 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
+- 修改前已完整备份 V2.0，备份路径：（local backup, not included in this release）（技能自动发现范围之外，131 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
 - 版本更新：技能版本 V2.0 → V2.1；人像模块 Ultra-Realistic Portrait Engine V1.2 → V1.3 Efficiency Edition（用户明确授权解除 V1.2 阶段性冻结后实施，见模块第 18 节）；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。
 - 修改文件：`references/ultra-realistic-portrait.md`（文件头版本与改动说明、第 7.1 节新增第 8 步日常默认参数自动补充、第 8.1 节分离视觉真实度与表演复杂度、第 10 节日常创作与专业实验适用说明、第 10.2 节按所选模式评价、第 13 节真实人物参考图验收修正、第 14.1 节自适应抽帧、第 14.2 节审美否决区分原有特征与新增异常、第 15 节节首当前验证状态标注、新增第 18 节效率优化记录）、`SKILL.md`（版本 V2.1、前言、description 不变、人像快捷口令默认参数说明、人像模块执行要点第 3、5、8 条、模块协作人像冻结状态更新、Workflow 第 5 条日常与实验验收区分、删除“未来新增专业模块的口令规则”一节及“其他模块待后续加入”规划性说明、版本记录新增 V2.1 条目）、`references/prompt-template.md`（人像摄影与肤质约束标题 V1.2 → V1.3，肤质模式默认表述修正为 AI 生成人物 Clean Skin、真实人物保留身份特征与真实肤质，参考图前置验收补充真实人物原有特征不构成不通过）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题 V2.1、新增 V2.1 说明、V1.2 冻结条目补充解除说明）。
-- 未修改文件：`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录（含 实验记录（未包含在本发布包中） 历史档案）、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
+- 未修改文件：`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录（含 `cases/wedding-exp001/` 历史档案）、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
 - 本次为纯文本优化，不得宣称已经提升实际视频生成质量。
 
 ### V2.1 七项优化完成情况
@@ -49,7 +88,7 @@
 - 用户确认本次成片画面质量与人物审美验收通过、Level 1 表演控制未通过，接受当前结果，不重新生成；正式将 Ultra-Realistic Portrait Engine V1.3 Efficiency Edition 标记为阶段性冻结、可投入日常创作。
 - 本次操作仅更新版本状态及必要的使用记录：人像模块新增第 19 节阶段性冻结记录、文件头冻结状态说明、第 18 节授权条目同步更新；主 SKILL.md 模块协作条目同步更新；本文件新增本节；INSTALL-NOTES.md 新增 V1.3 冻结说明。未修改核心创作规则，未新增功能，未修改已归档实验记录，未生成图片或视频，未消耗额度，未安装脚本或依赖。
 - 实际创作经验（日常创作记录，非正式实验案例）：人物一致性、皮肤质感、自然光影及固定机位表现良好；自然眨眼仍可能出现持续闭眼现象（本次成片两次持续闭眼约 1–1.5 秒），列为当前模型待解决的控制局限，不得宣称已经解决。
-- 参考图、成片与验收记录保留：参考图 `media file (not included in this release)`（1152×2048），成片 `media file (not included in this release)`（704×1248，24fps，10.00s，MD5 `[hash removed]`）。
+- 参考图、成片与验收记录保留：参考图与成片（media files, not included in this release）。
 - Cinematic Video Master V2.1 继续只保留人像、风景、运镜三个核心模块。今后以实际创作为主，只有出现明确且具有改进价值的问题时，才考虑解除冻结并进行针对性升级。
 
 ## V2.0 — 2026-12-03
@@ -57,19 +96,19 @@
 ### 精简性质与范围
 
 - 本次为结构精简与重构，仅删除一个专业模块文件并清理主技能调用入口与相关文档的注册信息与引用，未重写、压缩或修改三个核心模块文件，未新增任何功能，未创建新 Skill，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片、视频或音乐，未消耗生成额度，未触发安全警告。
-- 修改前已完整备份 V1.6-dev，备份路径：`(local backup, not included in this release)`（技能自动发现范围之外，132 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并恢复 `references/wedding-director.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
+- 修改前已完整备份 V1.6-dev，备份路径：（local backup, not included in this release）（技能自动发现范围之外，132 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并恢复 `references/wedding-director.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
 - 版本更新：技能版本 V1.6-dev → V2.0；人像模块 Ultra-Realistic Portrait Engine 保持 V1.2，仍为阶段性冻结、可投入实际创作状态；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。
-- 删除文件：`references/wedding-director.md`（Wedding Director Engine V1.0，18 节，SHA256 `c002193747680ba6885fb8923cbd7d27cc89c7504cf4da04c262f868fa73aba9`；同时完整保留于本地备份中，未包含在本发布包中）。
+- 删除文件：`references/wedding-director.md`（Wedding Director Engine V1.0，18 节，SHA256 `c002193747680ba6885fb8923cbd7d27cc89c7504cf4da04c262f868fa73aba9`；已移入可恢复废纸篓，同时完整保留于 V1.6-dev 备份中）。
 - 经检查不存在的文件：`references/music-video-director.md` 与 `references/quality-control.md` 在技能目录中不存在，无文件可删；全目录亦无对二者的引用。
 - 修改文件：`SKILL.md`（版本 V2.0、前言、description、删除婚礼导演模块快捷口令小节、删除 Wedding Director Engine V1.0 专业模块、模块协作改写为三模块、Workflow 第 1、2、4、5、6 条删除婚礼任务要求、Output Contract 删除婚礼任务额外交付项、Operating Rules 第 9 条删除婚礼相关约束、版本记录新增 V2.0 条目）、`references/prompt-template.md`（删除“婚礼摄影与分镜约束”一节）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.0 说明）。
-- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.2，阶段性冻结）、`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录（含 实验记录（未包含在本发布包中），作为历史档案原样保留，未删除、未修改）、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
+- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.2，阶段性冻结）、`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录（含 `cases/wedding-exp001/`，作为历史档案原样保留，未删除、未修改）、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
 - 快捷口令：“启动人像大师”继续有效，调用人像模块 V1.2；“启动风景大师”继续有效，调用风景模块 V1.1；“启动运镜大师”继续有效，调用运镜模块 V1.0；三者触发词无重叠。“启动婚礼导演”及相关自然语言触发（韩式浪漫婚礼微电影、婚礼开场大片、婚礼誓言影片、婚礼主持词等）不再有效，无空壳模块、无隐藏入口、无备用入口。
 - 本节即为本次精简的完整修改记录。
 
 ### V2.0 完整性检查报告
 
 - 核心模块完整性：通过。三个核心模块文件 SHA256 精简前后一致，未改动：人像模块 `e95ff7b5f8ebe179dfd690c0b4b32f43f4cc0d100cf726ea9d783a5361fff4af`、风景模块 `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`、运镜模块 `7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`。
-- 残余引用：通过。`SKILL.md`、`references/prompt-template.md`、`INSTALL-NOTES.md` 中已无 wedding / 婚礼、music-video / 音乐视频、quality-control 的注册、调用、触发或功能介绍引用；`references/` 其余文件（consistency.md、model-notes.md、stitch-workflow.md）无此类引用。CHANGELOG.md 本文件及以下历史记录中保留 wedding 字样，仅作为 V1.6-dev 版本历史与 V2.0 精简记录，不构成模块注册或调用：CHANGELOG.md 历史 V1.6-dev 节、实验记录（未包含在本发布包中） 历史实验档案、技能目录内 `backups/` 历史版本快照、V1.6-dev 备份目录。
+- 残余引用：通过。`SKILL.md`、`references/prompt-template.md`、`INSTALL-NOTES.md` 中已无 wedding / 婚礼、music-video / 音乐视频、quality-control 的注册、调用、触发或功能介绍引用；`references/` 其余文件（consistency.md、model-notes.md、stitch-workflow.md）无此类引用。CHANGELOG.md 本文件及以下历史记录中保留 wedding 字样，仅作为 V1.6-dev 版本历史与 V2.0 精简记录，不构成模块注册或调用：CHANGELOG.md 历史 V1.6-dev 节、`cases/wedding-exp001/` 历史实验档案、技能目录内 `backups/` 历史版本快照、V1.6-dev 备份目录。
 - 失效路径：通过。SKILL.md 与 prompt-template.md 中引用的全部模块文件路径均存在：`references/ultra-realistic-portrait.md`、`references/cinematic-landscape.md`、`references/cinematic-camera-storyboard.md`、`references/prompt-template.md`、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`；无指向已删除文件的引用。
 - 自动识别与模块调用：通过。三个模块的中文快捷口令与自然语言触发完整保留且互不重叠；模块协作仍按用户主要创作目标选择主模块，必要时读取辅助模块；人像、风景、运镜三模块的质量控制规则（人像第 10、14 节 100 分体系与 Clean Skin 底线、风景第 5 节 100 分体系、运镜第 10 节 100 分体系）完整保留。
 - 专业生成能力：未受影响。三个核心模块的专业规则、参数、提示词模板、质量标准及经过验证的生成逻辑均未修改；本次仅为结构精简，未进行视频生成，未消耗额度。
@@ -77,15 +116,16 @@
 
 ### V2.0 潜在问题
 
-- 实验记录（未包含在本发布包中） 历史实验档案仍保留在技能目录内（含 V0.1 成片与全部 NPM 实验记录），按“保留全部历史版本和实验记录”的既往约定未删除；它不再被任何模块引用，不构成可用模块，但会继续占用 42MB 磁盘空间。如需彻底清理历史档案，须由用户另行明确授权。
-- 历史版本快照 `backups/` 与 `(local backup, not included in this release)` 中仍含有 `references/wedding-director.md`，属于版本回滚所需的完整备份，有意保留；如需彻底清除，须由用户另行明确授权。
+- `cases/wedding-exp001/` 历史实验档案仍保留在技能目录内（含 V0.1 成片与全部 NPM 实验记录），按“保留全部历史版本和实验记录”的既往约定未删除；它不再被任何模块引用，不构成可用模块，但会继续占用 42MB 磁盘空间。如需彻底清理历史档案，须由用户另行明确授权。
+- 历史版本快照 `backups/` 与 （local backup, not included in this release） 中仍含有 `references/wedding-director.md`，属于版本回滚所需的完整备份，有意保留；如需彻底清除，须由用户另行明确授权。
+- 2026-12-03 早晨在主聊天中曾向用户说明“额度 100% 时做不了视频生成”，后经实测证明图片与视频均可生成，该结论已在当日纠正并记入记忆；与本次精简无关，不影响技能结构。
 
 ## V1.6-dev — 2026-12-02
 
 ### 升级性质与范围
 
 - 本次升级为纯文本升级，仅新增一个专业模块文件并修改主技能调用入口与相关文档，未修改已冻结的人像模块 `references/ultra-realistic-portrait.md`、风景模块 `references/cinematic-landscape.md` 与运镜模块 `references/cinematic-camera-storyboard.md` 的核心模块文件，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片、视频或音乐，未消耗生成额度，未触发安全警告。
-- 修改前已完整备份 V1.5-dev，备份路径：`(local backup, not included in this release)`（技能自动发现范围之外，67 个文件，含 `cases/` 全部文件原样，含自动生成的 `.thumbnails` 文件；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并删除新增的 `references/wedding-director.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
+- 修改前已完整备份 V1.5-dev，备份路径：（local backup, not included in this release）（技能自动发现范围之外，67 个文件，含 `cases/` 全部文件原样，含自动生成的 `.thumbnails` 文件；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并删除新增的 `references/wedding-director.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
 - 版本更新：技能版本 V1.5-dev → V1.6-dev；人像模块 Ultra-Realistic Portrait Engine 保持 V1.2，仍为阶段性冻结、可投入实际创作状态；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0；新增婚礼导演模块 Wedding Director Engine V1.0。
 - 开发依据：用户 2026-12-02 的 Wedding Director Engine V1.0 开发设计方案审核通过、正式授权实施文本升级，及同日补充及修正规则十一项。
 - 中文快捷口令新增“启动婚礼导演”，调用婚礼导演模块 V1.0；“启动人像大师”“启动风景大师”“启动运镜大师”继续有效，无重叠。
@@ -159,7 +199,7 @@
 ### 升级性质与范围
 
 - 本次升级为纯文本升级，仅修改本技能目录下的纯文本文件，未修改风景模块 `references/cinematic-landscape.md` 与运镜模块 `references/cinematic-camera-storyboard.md`，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
-- 修改前已完整备份 V1.4-dev，备份路径：`(local backup, not included in this release)`（技能自动发现范围之外，30 个文件，含 `cases/` 11 个文件原样），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
+- 修改前已完整备份 V1.4-dev，备份路径：（local backup, not included in this release）（技能自动发现范围之外，30 个文件，含 `cases/` 11 个文件原样），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
 - 版本更新：技能版本 V1.4-dev → V1.5-dev；人像模块 Ultra-Realistic Portrait Engine V1.1 → V1.2；风景模块 Cinematic Landscape Engine 保持 V1.1，暂时冻结；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。
 - 升级依据：用户 2026-12-02 的 V1.2 升级方案原则性通过、补充设计七项、正式授权实施；V1.1 历史评分不追溯修改。
 - V1.2 暂不冻结正式版本，待跨会话调用测试及实际生成实验后再由用户决定是否冻结。
@@ -229,7 +269,7 @@
 ### 开发性质与范围
 
 - 本次开发为纯文本开发，仅新增一个专业模块文件并修改主技能调用入口与相关文档，未修改已冻结的人像模块 `references/ultra-realistic-portrait.md` 与风景模块 `references/cinematic-landscape.md` 的核心模块文件，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
-- 修改前已备份相关文件，备份路径：`(local backup, not included in this release)`（技能自动发现范围之外，内含 V1.3-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/cinematic-landscape.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`，以及 EXP-001、EXP-002 与人像 EXP-002 的案例文件原样），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并删除新增的 `references/cinematic-camera-storyboard.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
+- 修改前已备份相关文件，备份路径：（local backup, not included in this release）（技能自动发现范围之外，内含 V1.3-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/cinematic-landscape.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`，以及 EXP-001、EXP-002 与人像 EXP-002 的案例文件原样），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并删除新增的 `references/cinematic-camera-storyboard.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
 - 版本更新：技能版本 V1.3-dev → V1.4-dev；人像模块 Ultra-Realistic Portrait Engine 保持 V1.1，仍为初步实战验收通过、暂时冻结状态；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；新增运镜模块 Cinematic Camera & Storyboard Engine V1.0。
 - 开发依据：用户 2026-12-02 的 V1.4-dev 开发授权，十三项要求逐项落入新模块第 1-13 节，另增第 14 节实验经验（本模块尚未经过正式实战验证）。
 - 中文快捷口令新增“启动运镜大师”，调用运镜模块 V1.0；“启动人像大师”与“启动风景大师”继续有效，无重叠。
@@ -334,7 +374,7 @@
 ### 升级性质与范围
 
 - 本次升级为纯文本升级，仅修改本技能目录下的纯文本文件，未修改已冻结的人像模块 `references/ultra-realistic-portrait.md`，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
-- 修改前已备份相关文件，备份路径：`(local backup, not included in this release)`（技能自动发现范围之外，内含 V1.2-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/cinematic-landscape.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`，以及 EXP-001 与 EXP-002 的案例文件原样），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
+- 修改前已备份相关文件，备份路径：（local backup, not included in this release）（技能自动发现范围之外，内含 V1.2-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/cinematic-landscape.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`，以及 EXP-001 与 EXP-002 的案例文件原样），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
 - 版本更新：技能版本 V1.2-dev → V1.3-dev；人像模块 Ultra-Realistic Portrait Engine 保持 V1.1，仍为初步实战验收通过、暂时冻结状态；风景模块 Cinematic Landscape Engine V1.0 → V1.1。
 - 升级依据：Landscape EXP-001 与 EXP-002 的实验结果，两次实验的原始记录保留在 实验记录（未包含在本发布包中） 与 实验记录（未包含在本发布包中），本次升级未修改上述两份案例文件。
 - 中文快捷口令继续使用“启动风景大师”，未改动。
@@ -396,7 +436,7 @@
 ### 升级性质与范围
 
 - 本次升级为纯文本升级，仅新增风景模块文件并修改主技能调用入口与相关文档，未修改已冻结的人像模块 `references/ultra-realistic-portrait.md`，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
-- 修改前已备份相关文件，备份路径：`(local backup, not included in this release)`（技能自动发现范围之外，内含 V1.1-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并删除新增的 `references/cinematic-landscape.md` 即可。
+- 修改前已备份相关文件，备份路径：（local backup, not included in this release）（技能自动发现范围之外，内含 V1.1-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并删除新增的 `references/cinematic-landscape.md` 即可。
 - 版本更新：技能版本 V1.1-dev → V1.2-dev；人像模块 Ultra-Realistic Portrait Engine 保持 V1.1，仍为初步实战验收通过、暂时冻结状态；新增风景模块 Cinematic Landscape Engine V1.0。
 
 ### 1. 新增第二个专业模块 — Cinematic Landscape Engine V1.0
@@ -443,7 +483,7 @@
 - 修改范围：仅修改主技能 `SKILL.md` 的调用入口，未修改已冻结的人像模块核心规则，未修改 `references/ultra-realistic-portrait.md`。
 - 修改内容：新增“中文快捷调用口令”一节。主口令“启动人像大师”自动调用 Ultra-Realistic Portrait Engine V1.1，默认追求极致真实、极致细腻的摄影质感，触发后先读模块文件、按 Decision Engine 和表演分级执行，并用中文了解创作需求；同时支持“帮我制作一段超写实人像视频”等自然语言触发，用户不需要记忆英文技能名称、版本号或复杂提示词。`SKILL.md` 的 description 和人像模块调用规则中同步加入口令引用。
 - 未来模块规则：新增专业模块时也应设置简单易记的中文快捷口令，格式为“启动 + 模块中文简称”，并列出 2-4 条等效自然语言触发说法；口令只改变调用入口，不改变模块核心规则，不得绕过确认后生成等已有规则。
-- 备份与验证：修改前已备份 `SKILL.md` 至 `(local backup, not included in this release)`，可回滚；人像模块文件 SHA256 修改前后一致，未改动。
+- 备份与验证：修改前已备份 `SKILL.md` 至 `backups/pre-shortcut-2026-12-02/`，可回滚；人像模块文件 SHA256 修改前后一致，未改动。
 - 本次操作性质：纯文本修改，未生成图片或视频，未消耗额度，未安装脚本或依赖，未触发安全警告。
 
 ## V1.1 — 初步实战验收通过，暂时冻结功能开发 — 2026-12-02
@@ -461,7 +501,7 @@
 ### 升级性质与范围
 
 - 本次升级为纯文本升级，仅修改 `cinematic-video-master` 目录下的纯文本文件，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
-- 修改前已备份需要修改的文件，备份路径：`(local backup, not included in this release)`（内含 V1.0-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/ultra-realistic-portrait.md`、`references/prompt-template.md`、`references/model-notes.md`、`references/stitch-workflow.md`），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可。
+- 修改前已备份需要修改的文件，备份路径：`backups/v1.0-dev-2026-12-02/`（内含 V1.0-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/ultra-realistic-portrait.md`、`references/prompt-template.md`、`references/model-notes.md`、`references/stitch-workflow.md`），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可。
 - 版本更新：技能版本 V1.0-dev → V1.1-dev；人像模块 Ultra-Realistic Portrait Engine V1.0 → V1.1。
 
 ### 1. 创作决策机制 — 新增 Decision Engine
@@ -506,7 +546,7 @@
 ### 建立独立技能
 
 - 技能名称：cinematic-video-master，中文名称：电影级视频创作大师，版本：V1.0-dev。
-- 安装路径：`cinematic-video-master/`
+- 安装路径：本地 Skill 目录（未包含在本发布包中）
 - 以已经安装并审查过的纯文本技能 `muse-video-prompt-skill` 为底本，复制其纯文本文件建立独立目录。
 - 复制的文件：`SKILL.md`、`LICENSE`、`INSTALL-NOTES.md`、`references/consistency.md`、`references/model-notes.md`、`references/prompt-template.md`、`references/stitch-workflow.md`。复制时未安装任何第三方脚本，未安装额外依赖，未调用外部 API，未生成视频。
 - 修改新技能 `SKILL.md` 中的 `name`、`description` 和技能定位，由 Muse Video Studio 工作流改为电影级视频创作大师，并新增专业模块体系。
