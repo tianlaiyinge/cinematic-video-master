@@ -1,0 +1,29 @@
+# Generated media and experiment artifacts
+*.mp4
+*.webm
+*.mov
+*.webp
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp3
+*.wav
+*.aac
+*.json
+*.log
+
+# Experiment records and local backups
+cases/
+backups/
+.thumbnails/
+
+# Local working files
+tmp/
+temp/
+.DS_Store
+__MACOSX/
+.env
+.env.*
+!.env.example
+*.zip
