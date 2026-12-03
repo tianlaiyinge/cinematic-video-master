@@ -100,6 +100,22 @@
 - 表演等级：Level 1 Strict Control（静态感肖像、精准身份控制、低动态场景）、Level 2 Natural Performance（普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式）、Level 3 Cinematic Performance（电影叙事、音乐 MV、情绪变化、复杂人物表演）；三级模式代表表演复杂度与生成风险，不代表画质或真实度等级。
 - 避免重复、矛盾、过度细化的限制词；保留必要的身份一致性、人体结构、肤质和视觉质量约束；不通过强烈、含义模糊的情绪词诱发与场景不符的哭泣、痛苦或夸张表情。
 
+## 人像情绪真实性约束模板与提示词完整性检查（V1.5，见 `references/ultra-realistic-portrait.md` 第 21 节）
+
+- 两段约束文本按场景需要选用，不堆叠进每次提示词；不用时不写。
+- 肤质时序一致性（Temporal Skin Consistency）：`Temporal Skin Consistency: Preserve the original clean, clear and even-toned complexion from the reference image consistently throughout the entire video, including during smiling, laughing and head movement. Maintain the original skin details and identity. Natural subtle facial flushing is allowed, but do not introduce new freckles, red spots, acne, pigmentation, blemishes or artificial skin imperfections. Preserve realistic delicate skin texture without excessive smoothing.`
+- 严格第一人称视角（Strict First-Person POV）：`Strict First-Person POV: The camera represents her boyfriend's point of view. Her boyfriend remains completely off-camera throughout the entire video. Only the woman is visible as the foreground subject.`（互动对象不是男友时，替换对应身份；“仅被摄人物为前景主体”不可省略。）
+- 提示词完整性检查（生成前逐项核对，任一项不通过先修正提示词再生成）：
+  1. 用户明确要求是否全部写入提示词（场景、人物、时长、画幅、表演等级、肤质、音频）？
+  2. 表演等级与提示词动作是否一致（Level 1 不混入 Level 3 动作；用户明确要求的动作优先）？
+  3. 参考图一致性：是否以参考图为唯一视觉依据，人物特征是否未被重新设计？
+  4. 视角：严格第一人称场景是否明确写出“镜头即互动对象视点”与“互动对象完全不入镜”？
+  5. 运镜：机位运动是否与方案一致（固定机位/推拉/跟拍），是否只用一种主要机位运动？
+  6. 肤质：Clean Skin 描述与 Temporal Skin Consistency 约束是否写入（人物场景）？
+  7. 情绪：动机是否为内在原因（情境/注意对象/记忆/关系），而非直接命令表情？情绪强度与弧线是否与场景匹配？
+  8. 音频：环境音/无背景音乐是否写明？
+- 检查须简洁高效：只补写当前场景真正需要的约束，不把全部模块规则机械堆入每次生成提示词；不导致提示词无意义膨胀。
+
 ## 生活纪实提示词（V1.0，见 `references/life-documentary.md` 第 2-10 节）
 
 - 先按模块第 3 节 Life Decision Engine 决策：核心生活事件（一个）、主要人物、环境背景、情感目标、事件因果关系、技术路线、摄影方式与画幅；再写提示词。

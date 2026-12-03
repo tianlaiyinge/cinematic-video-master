@@ -1,6 +1,6 @@
 # Cinematic Video Master — 电影级视频创作大师
 
-> **Version / 版本：V2.3** · Pure-text skill for Muse built-in video generation (Muse Video) · 纯文本技能，无脚本、无额外依赖
+> **Version / 版本：V2.4** · Pure-text skill for Muse built-in video generation (Muse Video) · 纯文本技能，无脚本、无额外依赖
 >
 > English below each Chinese section. 每节中文之后附英文。
 
@@ -20,11 +20,12 @@ The skill is built on a six-part prompt template and adds four professional modu
 
 ## 四大核心功能 / Four Core Modules
 
-### 1. Ultra-Realistic Portrait Engine V1.4 — 极致超写实人像创作引擎
+### 1. Ultra-Realistic Portrait Engine V1.5 — 极致超写实人像创作引擎
 
 - **Decision Engine（创作决策引擎）**：先决策技术路线（文生 / 图生），再写提示词；对审美与一致性要求高的任务优先建议图生视频。
 - **Cinematic Clean Skin**：三种肤质模式 — Clean Skin（默认）、Natural Skin、Luxury Beauty；禁止塑料皮肤、蜡像感、过度磨皮与人工锐化（不可突破的质量底线）。
 - **表演控制分级 Level 1–3**：Level 1 极致真实感（固定机位、仅自然眨眼与轻微呼吸）、Level 2 自然微表情、Level 3 电影叙事。分级属于表演复杂度及风险分级，**不是**视觉真实度等级。
+- **情绪真实性 Emotional Realism（V1.5 新增）**：六项能力 — 情绪动机（情境 / 注意对象 / 记忆 / 关系，不直接命令表情）、情绪强度（克制不等于面无表情）、注意力变化（严格第一人称场景须明确镜头视点与互动对象不入镜）、情绪生命周期（产生、发展、峰值、消退、余韵）、肤质时序一致性（全程不凭空增加瑕疵）、提示词完整性检查（生成前核实提示词是否真正继承全部关键约束）。
 - **参考图肤质前置验收**：不合格的参考图不得直接进入视频生成；真实人物参考图的身份特征（雀斑、痣、疤痕、胎记、肤色）未经明确授权不得改变或移除。
 - **日常创作与专业实验分离**：日常创作为默认流程（简明方案、必要抽帧检查与关键验收）；专业实验仅在用户明确提出时执行（完整 100 分体系、变量控制、归档）。
 - **自适应抽帧**：按视频实测时长在 0%、20%、40%、60%、80%、95% 附近抽帧，变化处补充抽帧。
@@ -72,7 +73,7 @@ cinematic-video-master/
 ├── INSTALL-NOTES.md                 # 安装说明与审查结论
 ├── .gitignore
 └── references/
-    ├── ultra-realistic-portrait.md      # 人像模块 V1.4 Natural Performance Edition
+    ├── ultra-realistic-portrait.md      # 人像模块 V1.5 Emotional Realism Edition
     ├── cinematic-landscape.md           # 风景模块 V1.1
     ├── cinematic-camera-storyboard.md   # 运镜模块 V1.0
     ├── life-documentary.md              # 生活纪实模块 V1.0
@@ -113,7 +114,7 @@ You do not need to remember English module names or version numbers. Just say:
 
 | 口令 / Command | 调用模块 / Module |
 |---|---|
-| 启动人像大师 | Ultra-Realistic Portrait Engine V1.4 |
+| 启动人像大师 | Ultra-Realistic Portrait Engine V1.5 |
 | 启动人像大师，自然肤质 | 人像模块 · Natural Skin |
 | 启动人像大师，高级精致肤质 | 人像模块 · Luxury Beauty |
 | 启动风景大师 | Cinematic Landscape Engine V1.1 |
@@ -192,7 +193,7 @@ Honest status as of 2026-12-03. Single-sample results are never presented as gen
 
 | 模块 / Module | 版本 | 状态 / Status |
 |---|---|---|
-| Ultra-Realistic Portrait Engine | V1.4 Natural Performance Edition | **暂不冻结，等待实战验证**。Level 2 为普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式；Clean Skin 已完成初步实战验证（参考图 + 10 秒视频 + 5 秒视频）；Natural Skin 与 Luxury Beauty **尚未实测**；首次 V1.4 日常创作（雨后清晨窗边，Level 2）笑容递进达成，结尾约 1.5 秒闭眼笑；自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限。 |
+| Ultra-Realistic Portrait Engine | V1.5 Emotional Realism Edition | **暂不冻结，等待实战验证**。Level 2 为普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式；Clean Skin 已完成初步实战验证（参考图 + 10 秒视频 + 5 秒视频）；Natural Skin 与 Luxury Beauty **尚未实测**；首次 V1.4 日常创作（雨后清晨窗边，Level 2）笑容递进达成，结尾约 1.5 秒闭眼笑；自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限。情绪真实性六项能力已有初步正向案例（EXP-EMOTION-001/002/003B/004），非严格对照验证；肤质时序一致性与严格第一人称视角不保证每次生成成功。 |
 | Cinematic Landscape Engine | V1.1 | **阶段性可用、暂时冻结**。已完成两次正式实验（EXP-001、EXP-002），两次均未充分实现预期的固定航向向前推进及构图保持要求；**精确运镜控制尚未通过实战验收**。 |
 | Cinematic Camera & Storyboard Engine | V1.0 | **尚未经过正式实战验证**。全部规则属于创作策略与初步工程建议，不得表述为已验证的模型性能结论。 |
 | Life Documentary Engine | V1.0 | **初步实战验证通过，暂不冻结，不宣称全部能力已经稳定**。首次正式实战 EXP-LIFE-006（初恋雨夜，恋人视角模式）画面验收通过，用户主观评分 95/100；音频及连续动态尚未完成独立验收；其余五种模式尚未实战验证；原生音频能力未验证，不得承诺。 |
@@ -217,7 +218,7 @@ Honest status as of 2026-12-03. Single-sample results are never presented as gen
 
 ## 发布包说明 / Release Notes
 
-- 本发布包为 V2.3 的整理副本，原始使用中的 Skill 未被修改，核心创作规则未被改动。
+- 本发布包为 V2.4 的整理副本，原始使用中的 Skill 未被修改，核心创作规则未被改动。
 - 已清理：本地绝对路径、个人媒体文件名与哈希、废纸篓 ID、与个人使用相关的记录；实验记录（`cases/`）、本地备份、历史视频与参考图片均未包含。
 - 模块文件中的 `cases/` 目录引用为实验归档约定；具体历史案例文件未包含在本发布包中。
-- This release package is a cleaned copy of V2.3. The live skill was not modified and no core creative rules were changed.
+- This release package is a cleaned copy of V2.4. The live skill was not modified and no core creative rules were changed.
